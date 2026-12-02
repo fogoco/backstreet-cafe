@@ -1,0 +1,8 @@
+# Cloudflare Pages redirects for backstreetcafe.com.au.
+# cloudflare/build.py copies this file into dist/.
+#
+# Cloudflare already serves /menu from menu.html, sends /menu.html to /menu
+# and /index.html to /. The home page is published as index.html, so the old
+# home address only needs sending home.
+/backstreet-cafe.html  /  301
+/backstreet-cafe       /  301

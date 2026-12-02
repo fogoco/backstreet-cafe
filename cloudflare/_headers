@@ -1,0 +1,31 @@
+# Cloudflare Pages headers for backstreetcafe.com.au.
+# cloudflare/build.py copies this file into dist/.
+#
+# When two rules set the same header, Cloudflare joins the values ("a, b"),
+# so each header below is set by one rule only: the security headers for
+# every page, everything else per path.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), interest-cohort=()
+
+# The menu manager is staff-only: keep it out of search results and caches.
+# Access itself is enforced by Supabase Auth plus Row Level Security.
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+# The photos and the hero video never change name, so browsers may keep them
+# a year. A replaced image needs a new file name. Everything else revalidates
+# on each visit (Cloudflare's default), so the menu is never stale.
+/assets/media/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The Cloudflare test addresses must never be indexed as a copy of the site.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
