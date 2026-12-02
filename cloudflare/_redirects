@@ -6,3 +6,8 @@
 # home address only needs sending home.
 /backstreet-cafe.html  /  301
 /backstreet-cafe       /  301
+
+# Google Search Console checks this exact address and must get the file with
+# a 200, not Cloudflare's usual redirect to the address without ".html".
+# Never remove: losing it lapses the Search Console verification.
+/google03c7638893abac07.html  /google03c7638893abac07  200
